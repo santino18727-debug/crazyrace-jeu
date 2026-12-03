@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CrazyRace — Time attack anti-gravité</title>
-<meta name="description" content="CrazyRace : sept circuits longs à parcourir en anti-gravité, six véhicules, des pads de boost. Ton meilleur temps devient un mur de lumière traversable. Dépasse ta propre trace !">
+<title>CrazyRace 84 — Course arcade synthwave anti-gravité</title>
+<meta name="description" content="CrazyRace 84 : course arcade rétro années 80, néons synthwave et ambiance cyberpunk. Onze circuits en anti-gravité, dix aéroglisseurs, des pads de boost. Ton meilleur temps devient un mur de lumière traversable. Dépasse ta propre trace !">
 <style>
   :root {
     --bg: #0a0714;
@@ -212,7 +212,7 @@
 <body>
 
 <header class="hero">
-  <p class="logo">CRAZYRACE</p>
+  <p class="logo">CRAZYRACE 84</p>
   <p class="tagline">Ton meilleur tour devient un mur de lumière traversable. Dépasse-le !</p>
   <div class="cta">
     <div class="cta-buttons" id="cta-buttons">
@@ -238,8 +238,8 @@
   <section>
     <h2>Le jeu</h2>
     <div class="features">
-      <div class="feature-card"><div class="num">7</div><p>circuits longs, rapides et texturés, chacun avec son identité (réacteur orbital, spirale, enclave urbaine…).</p></div>
-      <div class="feature-card"><div class="num">6</div><p>véhicules anti-gravité aux sensations propres.</p></div>
+      <div class="feature-card"><div class="num">11</div><p>circuits longs, rapides et texturés, chacun avec son identité (réacteur orbital, spirale, enclave urbaine…).</p></div>
+      <div class="feature-card"><div class="num">10</div><p>aéroglisseurs anti-gravité aux sensations propres.</p></div>
       <div class="feature-card"><div class="num">⚡</div><p>pads de boost disséminés sur les tracés pour reprendre l'avantage sur ton chrono.</p></div>
       <div class="feature-card"><div class="num">👻</div><p>ton meilleur tour reste en piste sous forme d'un mur de lumière traversable : un fantôme de trajectoire pour mesurer ton avance en direct.</p></div>
     </div>
@@ -289,7 +289,7 @@
     <div class="honest-box os-bloc" id="windows-box" data-os="windows">
       <h3>⚠️ Windows : l'installateur n'est pas signé</h3>
       <p>
-        CrazyRace est un projet gratuit, sans budget de certificat de signature de code.
+        CrazyRace 84 est un projet gratuit, sans budget de certificat de signature de code.
         Windows SmartScreen va très probablement afficher <strong>« Windows a protégé votre ordinateur »</strong>.
         C'est attendu : clique sur <strong>« Informations complémentaires »</strong> puis
         <strong>« Exécuter quand même »</strong> pour lancer l'installation.
@@ -303,7 +303,7 @@
     <div class="honest-box os-bloc" id="mac-box" data-os="mac">
       <h3>⚠️ Mac : le jeu n'est pas vérifié par Apple</h3>
       <p>
-        CrazyRace est gratuit et n'a pas de compte développeur Apple payant : le jeu n'a donc pas passé la
+        CrazyRace 84 est gratuit et n'a pas de compte développeur Apple payant : le jeu n'a donc pas passé la
         vérification d'Apple (la « notarisation », un contrôle automatique que seuls les développeurs inscrits
         peuvent demander). Au premier lancement, macOS refuse de l'ouvrir. C'est attendu, il suffit de
         l'autoriser une fois.
@@ -328,7 +328,7 @@
       <h3>📱 iPhone et iPad</h3>
       <p>
         Sur iPhone et iPad, un jeu ne s'installe que par l'App Store : il n'y a pas de fichier à
-        télécharger comme sur un ordinateur. CrazyRace n'y est pas encore.
+        télécharger comme sur un ordinateur. CrazyRace 84 n'y est pas encore.
       </p>
     </div>
     </div>
@@ -338,7 +338,7 @@
 
 <footer>
   <p>
-    © 2026 GabiDevFamily — CrazyRace, projet indépendant. Tous droits réservés.
+    © 2026 GabiDevFamily — CrazyRace 84, projet indépendant. Tous droits réservés.
   </p>
   <p class="footer-liens">
     <a href="mentions-legales.html">Mentions légales</a>
@@ -365,7 +365,7 @@
   var NOTES = {
     windows: "Windows 10 ou 11, 64 bits. SmartScreen peut avertir à l'installation : voir « À savoir avant d'installer » plus bas.",
     mac: "Mac Apple Silicon (M1 et suivants), macOS 13 ou plus : ouvre le .dmg et glisse CrazyRace dans Applications. Au premier lancement, macOS demande une autorisation (clic droit › Ouvrir) : voir « À savoir avant d'installer » plus bas.",
-    ios: "La version iPhone / iPad n'est pas encore disponible. CrazyRace tourne sur Windows et Mac."
+    ios: "La version iPhone / iPad n'est pas encore disponible. CrazyRace 84 tourne sur Windows et Mac."
   };
 
   // iPadOS se présente comme un Mac : on le reconnaît à son écran tactile.
@@ -444,9 +444,9 @@
       // Releases antérieures à la version Mac.
       eteindre(macBtn, "Mac · pas encore", "Mac : pas encore disponible");
       if (ici === "mac") {
-        note.textContent = "La version Mac n'est pas encore dans la dernière version publiée. CrazyRace tourne déjà sur Windows.";
+        note.textContent = "La version Mac n'est pas encore dans la dernière version publiée. CrazyRace 84 tourne déjà sur Windows.";
       } else if (ici === "ios") {
-        note.textContent = "La version iPhone / iPad n'est pas encore disponible. CrazyRace tourne sur Windows.";
+        note.textContent = "La version iPhone / iPad n'est pas encore disponible. CrazyRace 84 tourne sur Windows.";
       } else if (!ici) {
         note.textContent = "Gratuit, pour Windows. Mac, iPhone et iPad : pas encore disponibles.";
       }
