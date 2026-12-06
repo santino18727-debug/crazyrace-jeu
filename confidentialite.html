@@ -49,7 +49,7 @@
 <body>
 <main>
   <h1>Règles de confidentialité</h1>
-  <p class="maj">CrazyRace 84 (Windows, Mac et Android via Google Play) — dernière mise à jour : 26 novembre 2026</p>
+  <p class="maj">CrazyRace 84 (Windows, Mac et Android via Google Play) — dernière mise à jour : 3 décembre 2026</p>
 
   <div class="resume">
     <strong>En bref :</strong> nous n'avons aucun serveur : nous ne recevons jamais vos données. Vos réglages,
@@ -80,8 +80,8 @@
   <ul>
     <li>vos <strong>réglages</strong> (par exemple le volume, les options graphiques et de confort, la langue, le véhicule choisi) ;</li>
     <li>vos <strong>records</strong> par circuit : temps et trajectoire du meilleur tour, qui servent à afficher le fantôme et le mur de lumière ;</li>
-    <li>votre <strong>progression locale</strong> (<code>economie.cfg</code>) : crédits, véhicules et améliorations débloqués, compteur quotidien de vidéos récompensées ;</li>
-    <li>sur Google Play, un <strong>registre local de jetons d'achat hachés en SHA-256</strong> (<code>iap_jetons.cfg</code>), sans donnée nominative ni bancaire, uniquement pour éviter qu'un achat confirmé par Google Play ne soit crédité deux fois ou perdu lors d'une coupure.</li>
+    <li>votre <strong>progression locale</strong> (<code>economie.cfg</code>, <code>missions.json</code>, <code>cosmetiques_equipes.cfg</code>) : crédits, véhicules, améliorations et cosmétiques débloqués, progression du pass de saison et saisons dont le pass a été acheté, missions du jour/semaine/mois, cosmétiques choisis et compteur quotidien de vidéos récompensées ;</li>
+    <li>sur Google Play, un <strong>registre local de jetons d'achat hachés en SHA-256</strong> (<code>iap_jetons.cfg</code>), ainsi qu'un cache local de suivi Play Games (<code>succes.json</code>, <code>cloud_etat.cfg</code>), sans donnée nominative ni bancaire, uniquement pour synchroniser les succès et éviter qu'un achat confirmé par Google Play ne soit crédité deux fois ou perdu lors d'une coupure.</li>
   </ul>
   <p>Ces fichiers sont stockés dans l'espace de données privé du jeu et ne sont jamais envoyés à un serveur de
   notre part. Ils sont supprimés quand vous désinstallez le jeu (ou en effaçant ses données dans les réglages de
@@ -140,7 +140,7 @@
   identifiant publicitaire dans les réglages Google de votre appareil Android.</p>
 
   <h2>Achats intégrés (version Google Play uniquement)</h2>
-  <p>La version Google Play propose des achats intégrés facultatifs (packs de crédits et offre de départ) traités exclusivement via <strong>Google Play Billing</strong>. Le jeu ne collecte ni
+  <p>La version Google Play propose des achats intégrés facultatifs (packs de crédits, offre de départ et, lorsqu'il est proposé, palier payant du pass de saison, acheté saison par saison sans abonnement ; pendant la saison achetée, les récompenses des vidéos facultatives sont accordées sans vidéo) traités exclusivement via <strong>Google Play Billing</strong>. Le jeu ne collecte ni
   ne stocke aucune donnée bancaire ou de paiement : seul Google traite la transaction et communique au jeu la
   confirmation d'achat et le produit débloqué. Consultez les
   <a href="https://policies.google.com/privacy" rel="noopener">règles de confidentialité de Google</a> pour en savoir
