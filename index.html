@@ -4,464 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CrazyRace 84 — Course arcade synthwave anti-gravité</title>
-<meta name="description" content="CrazyRace 84 : course arcade rétro années 80, néons synthwave et ambiance cyberpunk. Sur Google Play : 36 circuits en anti-gravité, 14 aéroglisseurs, des pads de boost. Ton meilleur temps devient un mur de lumière traversable. Dépasse ta propre trace !">
+<meta name="description" content="CrazyRace 84, course arcade synthwave en anti-gravité, gratuite sur Google Play : 36 circuits, 14 aéroglisseurs. Démo de 30 secondes dans le navigateur.">
+<link rel="canonical" href="https://santino18727-debug.github.io/crazyrace-jeu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CrazyRace 84">
+<meta property="og:description" content="Course arcade synthwave en anti-gravité, gratuite sur Google Play.">
+<meta property="og:url" content="https://santino18727-debug.github.io/crazyrace-jeu/">
+<meta property="og:image" content="https://santino18727-debug.github.io/crazyrace-jeu/img/accueil.jpg">
 <style>
   :root {
     --bg: #0a0714;
-    --bg-alt: #120c24;
-    --panel: #150f2b;
     --neon-cyan: #33fff0;
     --neon-magenta: #ff2ecb;
-    --neon-purple: #8b5cf6;
     --text: #eae6ff;
-    --text-dim: #9d94c4;
+    --text-dim: #b3abd6;
     --border: rgba(139, 92, 246, 0.35);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: radial-gradient(ellipse at top, #1a1030 0%, var(--bg) 55%);
     color: var(--text);
     font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
     line-height: 1.55;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-  header.hero {
-    padding: 72px 20px 56px;
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 20px 40px;
     text-align: center;
-    background:
-      linear-gradient(180deg, rgba(139,92,246,0.12), transparent 60%);
-    border-bottom: 1px solid var(--border);
   }
-  .logo {
-    font-size: clamp(2.4rem, 7vw, 4.2rem);
+  h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 9vw, 4.2rem);
     font-weight: 900;
     letter-spacing: 0.06em;
-    margin: 0;
+    line-height: 1.15;
     background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    text-shadow: 0 0 40px rgba(255,46,203,0.25);
   }
-  .tagline {
-    color: var(--text-dim);
-    font-size: 1.15rem;
-    max-width: 46ch;
-    margin: 14px auto 34px;
-  }
-  .cta {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .btn-download {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 34px;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #060312;
-    background: linear-gradient(90deg, var(--neon-cyan), #7ffce0);
-    border: none;
-    border-radius: 999px;
-    text-decoration: none;
-    box-shadow: 0 0 30px rgba(51,255,240,0.45), 0 8px 24px rgba(0,0,0,0.4);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .btn-download:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(51,255,240,0.65); }
-  .cta-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-  }
-  .btn-mac {
-    background: linear-gradient(90deg, var(--neon-purple), #c4b0ff);
-    box-shadow: 0 0 30px rgba(139,92,246,0.5), 0 8px 24px rgba(0,0,0,0.4);
-  }
-  .btn-mac:hover { box-shadow: 0 0 44px rgba(139,92,246,0.7); }
-  .btn-ios {
-    background: linear-gradient(90deg, #eae6ff, #ffffff);
-    box-shadow: 0 0 30px rgba(234,230,255,0.35), 0 8px 24px rgba(0,0,0,0.4);
-  }
-  /* Plateforme sans fichier à télécharger : un bouton éteint, pas un lien mort. */
-  .btn-download.is-unavailable {
-    background: transparent;
-    color: var(--text-dim);
-    border: 1px dashed var(--border);
-    box-shadow: none;
-    cursor: default;
-  }
-  .btn-download.is-unavailable:hover { transform: none; box-shadow: none; }
-  /* Le bouton de l'appareil du visiteur passe devant. */
-  .cta-buttons .is-detected { order: -1; }
-  .platform-note {
-    max-width: 52ch;
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--text-dim);
-  }
-  .version-tag {
-    font-size: 0.85rem;
-    color: var(--text-dim);
-  }
-  .fallback-link { color: var(--neon-cyan); }
-  .fallback-link, .fallback-link:visited { text-decoration: underline; }
-
-  section { padding: 56px 0; }
-  h2 {
-    font-size: 1.6rem;
-    color: var(--neon-cyan);
-    text-shadow: 0 0 18px rgba(51,255,240,0.35);
-    margin-bottom: 20px;
-  }
-
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 18px;
-  }
-  .feature-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-  }
-  .feature-card .num {
-    font-size: 2rem;
-    font-weight: 900;
-    color: var(--neon-magenta);
-  }
-  .feature-card p { margin: 6px 0 0; color: var(--text-dim); font-size: 0.95rem; }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-  }
-  .gallery img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    aspect-ratio: 16 / 9;
-    border-radius: 12px;
-    border: 1px solid var(--border);
+  .accroche { margin: 10px auto 26px; max-width: 44ch; font-size: 1.15rem; color: var(--text-dim); }
+  .visuel {
     display: block;
-  }
-
-  .config-box {
-    background: var(--panel);
+    width: 100%;
+    height: auto;
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 22px 26px;
   }
-  .config-box ul { margin: 0; padding-left: 20px; color: var(--text-dim); }
-  .config-box li { margin: 4px 0; }
-
-  .honest-box {
-    background: rgba(255, 190, 60, 0.08);
-    border: 1px solid rgba(255, 190, 60, 0.4);
-    border-radius: 14px;
-    padding: 22px 26px;
+  .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 28px 0 14px; }
+  .bouton {
+    padding: 15px 30px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--neon-cyan);
   }
-  .honest-box h3 { margin-top: 0; color: #ffcf66; }
-  .honest-box code {
-    background: rgba(0,0,0,0.35);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 0.9em;
-  }
-
+  .bouton.principal { background: var(--neon-cyan); color: #060312; box-shadow: 0 0 30px rgba(51, 255, 240, 0.4); }
+  .bouton:hover { box-shadow: 0 0 36px rgba(51, 255, 240, 0.55); }
+  a:focus-visible { outline: 3px solid var(--neon-magenta); outline-offset: 3px; }
+  .details { margin: 0; color: var(--text-dim); }
   footer {
-    text-align: center;
-    padding: 40px 20px 60px;
-    color: var(--text-dim);
-    font-size: 0.85rem;
+    padding: 22px 20px 30px;
     border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-dim);
   }
+  footer p { margin: 4px 0; }
   footer a { color: var(--neon-cyan); }
-
-  details.autres-os { margin-top: 18px; }
-  details.autres-os > summary { cursor: pointer; color: var(--neon-cyan); font-weight: 600; }
-  details.autres-os > .os-bloc { margin-top: 14px; }
-  .footer-liens { margin: 10px 0 0; }
-
-  .honest-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 18px;
-  }
-  .honest-box ol { padding-left: 20px; }
-  .honest-box li { margin: 6px 0; }
-
   @media (max-width: 480px) {
-    header.hero { padding: 48px 16px 40px; }
-    .btn-download { padding: 14px 18px; font-size: 1rem; justify-content: center; }
-    /* Quatre boutons : deux par ligne plutôt qu'une colonne interminable. */
-    .cta { display: flex; }
-    .cta-buttons { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-    .btn-download.is-unavailable { padding: 14px 8px; font-size: 0.85rem; }
-    .honest-grid { grid-template-columns: 1fr; }
+    main { padding-top: 32px; }
+    .bouton { width: 100%; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <p class="logo">CRAZYRACE 84</p>
-  <p class="tagline">Ton meilleur tour devient un mur de lumière traversable. Dépasse-le !</p>
-  <div class="cta">
-    <div class="cta-buttons" id="cta-buttons">
-      <a id="download-btn" class="btn-download" href="https://github.com/santino18727-debug/crazyrace-jeu/releases" target="_blank" rel="noopener" aria-label="Télécharger pour Windows">
-        ⬇ Windows
-      </a>
-      <a id="mac-btn" class="btn-download btn-mac" href="https://github.com/santino18727-debug/crazyrace-jeu/releases" target="_blank" rel="noopener" aria-label="Télécharger pour Mac">
-        ⬇ Mac
-      </a>
-      <a id="ios-btn" class="btn-download btn-ios is-unavailable" aria-disabled="true" aria-label="iPhone et iPad : pas encore disponible">
-        iPhone · pas encore
-      </a>
-    </div>
-    <p class="platform-note" id="platform-note">
-      Gratuit, pour Windows et Mac. La version iPhone / iPad n'est pas encore disponible.
-    </p>
-    <span class="version-tag" id="version-tag">Dernière version : —</span>
+<main>
+  <h1>CRAZYRACE 84</h1>
+  <p class="accroche">Ton meilleur tour devient un mur de lumière traversable. Dépasse-le !</p>
+  <img class="visuel" src="img/accueil.jpg" width="1600" height="900" alt="Un aéroglisseur longe un mur de lumière jaune sur une piste néon, face au soleil couchant">
+  <div class="boutons">
+    <a class="bouton principal" href="https://play.google.com/store/apps/details?id=com.gabidevfamily.crazyrace">Installer depuis Google Play</a>
+    <a class="bouton" href="https://gabidevfamily.itch.io/crazyrace-84">Essayer la démo de 30 s</a>
   </div>
-</header>
-
-<main class="wrap">
-
-  <section>
-    <h2>Le jeu</h2>
-    <div class="features">
-      <div class="feature-card"><div class="num">36</div><p>circuits longs, rapides et texturés, chacun avec son identité (réacteur orbital, spirale, enclave urbaine…), dans la version Google Play. Le téléchargement Windows et Mac (0.9.2) en compte 7.</p></div>
-      <div class="feature-card"><div class="num">14</div><p>aéroglisseurs anti-gravité aux sensations propres, dans la version Google Play. Le téléchargement Windows et Mac (0.9.2) en compte 6.</p></div>
-      <div class="feature-card"><div class="num">⚡</div><p>pads de boost disséminés sur les tracés pour reprendre l'avantage sur ton chrono.</p></div>
-      <div class="feature-card"><div class="num">👻</div><p>ton meilleur tour reste en piste sous forme d'un mur de lumière traversable : un fantôme de trajectoire pour mesurer ton avance en direct.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Captures</h2>
-    <div class="gallery">
-      <img src="img/menu.jpg" alt="Menu principal, choix du vaisseau et du circuit" loading="lazy">
-      <img src="img/crepuscule_electrique.jpg" alt="Circuit Crépuscule électrique, plein gaz vers le soleil rétro" loading="lazy">
-      <img src="img/fissure_sismique.jpg" alt="Circuit Fissure sismique, paroi de faille" loading="lazy">
-      <img src="img/noyau_subaquatique.jpg" alt="Circuit Noyau subaquatique, tube sous-marin" loading="lazy">
-      <img src="img/reacteur_orbital.jpg" alt="Circuit Réacteur orbital, tunnel de turbine anti-gravité" loading="lazy">
-      <img src="img/enclave_urbaine.jpg" alt="Circuit Enclave urbaine, tranchées de béton" loading="lazy">
-      <img src="img/spirale_orbitale.jpg" alt="Circuit Spirale orbitale, hélice ascendante" loading="lazy">
-    </div>
-  </section>
-
-  <section>
-    <h2>Configuration minimale</h2>
-    <div class="config-box os-groupe">
-      <div class="os-bloc" data-os="windows">
-        <p><strong>Windows :</strong></p>
-        <ul>
-          <li>Windows 10 ou 11, 64 bits</li>
-          <li>GPU compatible Vulkan (la quasi-totalité des cartes depuis ~2016)</li>
-          <li>~250 Mo d'espace disque</li>
-        </ul>
-      </div>
-      <div class="os-bloc" data-os="mac">
-        <p>
-          <strong>Mac :</strong> Mac Apple Silicon uniquement (M1 et suivants), macOS 13 ou plus récent,
-          ~300 Mo d'espace libre. Les Mac à processeur Intel ne sont pas pris en charge.
-        </p>
-      </div>
-      <div class="os-bloc" data-os="ios">
-        <p>
-          <strong>iPhone / iPad :</strong> pas encore disponible.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>À savoir avant d'installer</h2>
-    <div class="honest-grid os-groupe">
-    <div class="honest-box os-bloc" id="windows-box" data-os="windows">
-      <h3>⚠️ Windows : l'installateur n'est pas signé</h3>
-      <p>
-        CrazyRace 84 est un projet gratuit, sans budget de certificat de signature de code.
-        Windows SmartScreen va très probablement afficher <strong>« Windows a protégé votre ordinateur »</strong>.
-        C'est attendu : clique sur <strong>« Informations complémentaires »</strong> puis
-        <strong>« Exécuter quand même »</strong> pour lancer l'installation.
-      </p>
-      <p>
-        L'installateur ne demande aucun droit administrateur : il s'installe dans ton dossier
-        utilisateur (<code>%LOCALAPPDATA%\Programs\CrazyRace</code>) et se désinstalle proprement
-        depuis « Applications » Windows.
-      </p>
-    </div>
-    <div class="honest-box os-bloc" id="mac-box" data-os="mac">
-      <h3>⚠️ Mac : le jeu n'est pas vérifié par Apple</h3>
-      <p>
-        CrazyRace 84 est gratuit et n'a pas de compte développeur Apple payant : le jeu n'a donc pas passé la
-        vérification d'Apple (la « notarisation », un contrôle automatique que seuls les développeurs inscrits
-        peuvent demander). Au premier lancement, macOS refuse de l'ouvrir. C'est attendu, il suffit de
-        l'autoriser une fois.
-      </p>
-      <ol>
-        <li>Ouvre le fichier <strong>.dmg</strong> téléchargé (double-clic), puis glisse
-          <strong>CrazyRace</strong> sur le dossier <strong>Applications</strong> dans la même fenêtre.
-          (Si tu as récupéré un .zip à la place : décompresse-le, puis glisse CrazyRace dans Applications.)</li>
-        <li>Ouvre ton dossier <strong>Applications</strong>, fais un <strong>clic droit</strong> sur CrazyRace
-          (ou Ctrl + clic), puis <strong>Ouvrir</strong>, et confirme <strong>Ouvrir</strong> dans la fenêtre
-          d'avertissement. Ce n'est à faire qu'une fois.</li>
-        <li>Si cette fenêtre n'offre pas « Ouvrir » : va dans <strong>Réglages Système › Confidentialité et
-          sécurité</strong>, descends jusqu'à la ligne qui cite CrazyRace et clique
-          <strong>« Ouvrir quand même »</strong>, puis confirme.</li>
-      </ol>
-      <p>
-        Si macOS dit que l'app est « endommagée », ouvre le Terminal et tape
-        <code>xattr -dr com.apple.quarantine /Applications/CrazyRace.app</code>, puis relance.
-      </p>
-    </div>
-    <div class="honest-box os-bloc" id="ios-box" data-os="ios">
-      <h3>📱 iPhone et iPad</h3>
-      <p>
-        Sur iPhone et iPad, un jeu ne s'installe que par l'App Store : il n'y a pas de fichier à
-        télécharger comme sur un ordinateur. CrazyRace 84 n'y est pas encore.
-      </p>
-    </div>
-    </div>
-  </section>
-
+  <p class="details">36 circuits, 14 aéroglisseurs. Gratuit sur Android, avec publicités et achats facultatifs.<br>La démo se joue dans le navigateur, sans rien installer.</p>
 </main>
 
 <footer>
+  <p>© 2026 GabiDevFamily. Tous droits réservés.</p>
   <p>
-    © 2026 GabiDevFamily — CrazyRace 84, projet indépendant. Tous droits réservés.
-  </p>
-  <p class="footer-liens">
     <a href="mentions-legales.html">Mentions légales</a>
-    · <a href="confidentialite.html">Confidentialité (RGPD)</a>
-    · <a href="https://github.com/santino18727-debug/crazyrace-jeu/blob/HEAD/LICENSE" target="_blank" rel="noopener">Licence</a>
-    · <a href="https://github.com/santino18727-debug/crazyrace-jeu" target="_blank" rel="noopener">Code source du site</a>
-    · <a href="https://github.com/santino18727-debug/crazyrace-jeu/releases" target="_blank" rel="noopener">Toutes les versions</a>
+    · <a href="confidentialite.html">Confidentialité</a>
   </p>
 </footer>
-
-<script>
-(function () {
-  var API = "https://api.github.com/repos/santino18727-debug/crazyrace-jeu/releases/latest";
-  var btn = document.getElementById("download-btn");
-  var macBtn = document.getElementById("mac-btn");
-  var note = document.getElementById("platform-note");
-  var tag = document.getElementById("version-tag");
-
-  var BOUTONS = {
-    windows: btn,
-    mac: macBtn,
-    ios: document.getElementById("ios-btn")
-  };
-  var NOTES = {
-    windows: "Windows 10 ou 11, 64 bits. SmartScreen peut avertir à l'installation : voir « À savoir avant d'installer » plus bas.",
-    mac: "Mac Apple Silicon (M1 et suivants), macOS 13 ou plus : ouvre le .dmg et glisse CrazyRace dans Applications. Au premier lancement, macOS demande une autorisation (clic droit › Ouvrir) : voir « À savoir avant d'installer » plus bas.",
-    ios: "La version iPhone / iPad n'est pas encore disponible. CrazyRace 84 tourne sur Windows et Mac."
-  };
-
-  // iPadOS se présente comme un Mac : on le reconnaît à son écran tactile.
-  function plateforme() {
-    var ua = navigator.userAgent;
-    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
-    if (/Macintosh|Mac OS X/.test(ua)) return "mac";
-    if (/Windows/.test(ua)) return "windows";
-    return "";
-  }
-
-  // N'affiche d'abord que ce qui concerne l'OS détecté ; le reste va dans un
-  // <details> « Autres systèmes », replié mais jamais supprimé. Sans JS, tout reste visible.
-  function regrouper(os) {
-    if (!os) return;
-    var groupes = document.querySelectorAll(".os-groupe");
-    for (var i = 0; i < groupes.length; i++) {
-      var groupe = groupes[i];
-      var autres = [];
-      var blocs = groupe.querySelectorAll(":scope > .os-bloc");
-      for (var j = 0; j < blocs.length; j++) {
-        if (blocs[j].getAttribute("data-os") !== os) autres.push(blocs[j]);
-      }
-      if (!autres.length) continue;
-      var details = document.createElement("details");
-      details.className = "autres-os";
-      var resume = document.createElement("summary");
-      resume.textContent = "Autres systèmes";
-      details.appendChild(resume);
-      details.style.gridColumn = "1 / -1";
-      autres.forEach(function (b) { details.appendChild(b); });
-      groupe.appendChild(details);
-    }
-  }
-
-  var ici = plateforme();
-  regrouper(ici);
-  if (BOUTONS[ici]) {
-    BOUTONS[ici].classList.add("is-detected");
-    note.textContent = NOTES[ici];
-  }
-
-  // Bouton sans fichier derrière : éteint plutôt que renvoyé vers une page
-  // de versions où le visiteur ne trouverait rien pour son appareil.
-  function eteindre(bouton, texte, label) {
-    bouton.removeAttribute("href");
-    bouton.removeAttribute("target");
-    bouton.classList.add("is-unavailable");
-    bouton.setAttribute("aria-disabled", "true");
-    bouton.setAttribute("aria-label", label);
-    bouton.textContent = texte;
-  }
-
-  function trouver(release, extension) {
-    return (release.assets || []).find(function (a) {
-      return extension.test(a.name);
-    });
-  }
-
-  fetch(API).then(function (r) {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
-  }).then(function (release) {
-    var asset = trouver(release, /\.exe$/i);
-    if (asset) {
-      btn.href = asset.browser_download_url;
-    }
-    // Le .dmg d'abord ; le zip reste en repli (anciennes versions, build sans dmg).
-    var mac = trouver(release, /-macos\.dmg$/i) || trouver(release, /-macos\.zip$/i);
-    if (mac) {
-      macBtn.href = mac.browser_download_url;
-      if (ici === "mac" && /\.zip$/i.test(mac.name)) {
-        note.textContent = "Mac Apple Silicon (M1 et suivants), macOS 13 ou plus : décompresse le zip et glisse CrazyRace dans Applications. Au premier lancement, macOS demande une autorisation : voir « À savoir avant d'installer » plus bas.";
-      }
-    } else {
-      // Releases antérieures à la version Mac.
-      eteindre(macBtn, "Mac · pas encore", "Mac : pas encore disponible");
-      if (ici === "mac") {
-        note.textContent = "La version Mac n'est pas encore dans la dernière version publiée. CrazyRace 84 tourne déjà sur Windows.";
-      } else if (ici === "ios") {
-        note.textContent = "La version iPhone / iPad n'est pas encore disponible. CrazyRace 84 tourne sur Windows.";
-      } else if (!ici) {
-        note.textContent = "Gratuit, pour Windows. Mac, iPhone et iPad : pas encore disponibles.";
-      }
-    }
-    if (release.tag_name) {
-      tag.textContent = "Dernière version : " + release.tag_name;
-    }
-  }).catch(function () {
-    // Repli : le bouton garde son lien vers la page Releases (déjà posé
-    // dans le HTML), et le libellé de version reste neutre plutôt que de
-    // mentir sur un numéro qu'on n'a pas pu vérifier.
-    tag.textContent = "Voir toutes les versions sur GitHub";
-  });
-})();
-</script>
 
 </body>
 </html>
