@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrazyRace 84: Neon Racing Game for Android</title>
+<meta name="description" content="Free neon racing game for Android. Your best lap becomes a wall of light on the track. 36 tracks, 7 rivals, no forced ads.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CrazyRace 84">
+<meta property="og:description" content="Race your own best lap. Free on Android.">
+<meta property="og:url" content="https://santino18727-debug.github.io/crazyrace-jeu/play.html">
+<meta property="og:image" content="https://santino18727-debug.github.io/crazyrace-jeu/img/accueil.jpg">
+<style>
+  :root {
+    --bg: #0a0714;
+    --neon-cyan: #33fff0;
+    --neon-magenta: #ff2ecb;
+    --text: #eae6ff;
+    --text-dim: #b3abd6;
+    --border: rgba(139, 92, 246, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse at top, #1a1030 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 20px 40px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 9vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .accroche { margin: 10px auto 26px; max-width: 44ch; font-size: 1.15rem; color: var(--text-dim); }
+  .visuel {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0 0 28px; }
+  .bouton {
+    padding: 15px 30px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--neon-cyan);
+  }
+  .bouton.principal { background: var(--neon-cyan); color: #060312; box-shadow: 0 0 30px rgba(51, 255, 240, 0.4); }
+  .bouton:hover { box-shadow: 0 0 36px rgba(51, 255, 240, 0.55); }
+  a:focus-visible { outline: 3px solid var(--neon-magenta); outline-offset: 3px; }
+  .details { margin: 22px 0 0; color: var(--text-dim); }
+  .demo a { color: var(--neon-cyan); }
+  footer {
+    padding: 22px 20px 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--neon-cyan); }
+  @media (max-width: 480px) {
+    main { padding-top: 32px; }
+    .bouton { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <h1>CRAZYRACE 84</h1>
+  <p class="accroche">Your best lap becomes a wall of light on the track. Beat it!</p>
+  <div class="boutons">
+    <a class="bouton principal" href="https://play.google.com/store/apps/details?id=com.gabidevfamily.crazyrace&amp;referrer=utm_source%3Dmeta%26utm_medium%3Dcpc%26utm_campaign%3Dtest_mur">Free on Google Play</a>
+  </div>
+  <img class="visuel" src="img/accueil.jpg" width="1600" height="900" alt="A hovercraft racing beside a yellow wall of light on a neon track, facing the sunset">
+  <p class="details">36 neon tracks, 14 hovercraft, 7&nbsp;rivals.<br>Free on Android. Ads are optional, never forced. Optional in-app purchases.</p>
+  <p class="details demo"><a href="https://gabidevfamily.itch.io/crazyrace-84">Or try the 30-second demo in your browser</a></p>
+</main>
+
+<footer>
+  <p>© 2026 GabiDevFamily. All rights reserved.</p>
+  <p>
+    <a href="mentions-legales.html" hreflang="fr">Legal notice (French)</a>
+    · <a href="confidentialite.html" hreflang="fr">Privacy policy (French)</a>
+  </p>
+</footer>
+
+</body>
+</html>
